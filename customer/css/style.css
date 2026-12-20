@@ -1,0 +1,1626 @@
+
+/* =========================================
+   LEGEND GAMING
+   Premium Gaming Tech Website
+   Theme: Dark Purple + Neon Cyan + Green
+========================================= */
+
+
+/* =========================================
+   0. GOOGLE FONTS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+
+/* =========================================
+   1. GENERAL SETTINGS
+========================================= */
+
+:root {
+    --bg-main: #080812;
+    --bg-secondary: #100f20;
+    --bg-card: #151429;
+    --bg-card-hover: #1d1a38;
+
+    --purple: #8b5cf6;
+    --purple-light: #a78bfa;
+
+    --cyan: #00d9ff;
+    --cyan-dark: #00aeca;
+
+    --green: #39f58a;
+
+    --white: #ffffff;
+    --text-light: #d0d4e2;
+    --text-muted: #9ba5bd;
+
+    --border: #292542;
+
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-tech: 'Rajdhani', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-main);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   2. NAVIGATION BAR
+========================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 8%;
+
+    background: rgba(10, 9, 24, 0.97);
+    border-bottom: 1px solid var(--border);
+
+    position: relative;
+    z-index: 100;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    position: relative;
+    line-height: 1;
+
+    transform: skewX(-10deg);
+}
+
+.logo-legend {
+    font-family: var(--font-heading);
+    font-size: 27px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 2px;
+    color: var(--white);
+
+    text-shadow:
+        2px 0 0 var(--cyan),
+        0 0 12px rgba(0, 217, 255, 0.6);
+}
+
+.logo-gaming {
+    font-family: var(--font-tech);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    color: var(--cyan);
+
+    margin-top: 5px;
+}
+
+
+/* LOGO WIND / SWIRL EFFECT */
+
+.logo::before {
+    content: "";
+
+    position: absolute;
+
+    width: 115%;
+    height: 30px;
+
+    left: -8%;
+    top: 2px;
+
+    border-top: 2px solid var(--purple);
+    border-radius: 50%;
+
+    transform: rotate(-13deg);
+
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.logo::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90%;
+    height: 18px;
+
+    right: -12%;
+    top: 15px;
+
+    border-bottom: 2px solid var(--cyan);
+    border-radius: 50%;
+
+    transform: rotate(-13deg);
+
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-family: var(--font-tech);
+    font-size: 18px;
+    font-weight: 700;
+
+    color: var(--text-light);
+
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--cyan);
+
+    text-shadow:
+        0 0 12px rgba(0, 217, 255, 0.5);
+}
+
+
+/* CART BUTTON */
+
+.cart-btn {
+    display: inline-block;
+
+    background: linear-gradient(
+        135deg,
+        var(--cyan),
+        #00b8dc
+    );
+
+    color: #080812;
+
+    padding: 10px 22px;
+    border-radius: 7px;
+
+    font-family: var(--font-tech);
+    font-size: 18px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.cart-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+
+    background: transparent;
+    border: 1px solid var(--cyan);
+
+    color: var(--cyan);
+
+    font-size: 24px;
+    padding: 5px 12px;
+
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   3. GAMING HERO BANNER
+========================================= */
+
+.gaming-banner {
+    position: relative;
+
+    width: 100%;
+    max-width: 1500px;
+    height: 520px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+    background: var(--bg-main);
+}
+
+
+/* BANNER IMAGE */
+
+.gaming-banner-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+}
+
+
+/* DARK OVERLAY */
+
+.gaming-banner::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(8, 8, 18, 0.88) 0%,
+        rgba(8, 8, 18, 0.55) 45%,
+        rgba(8, 8, 18, 0.05) 100%
+    );
+
+    pointer-events: none;
+}
+
+
+/* BANNER TEXT CONTENT */
+
+.banner-overlay {
+    position: absolute;
+
+    top: 50%;
+    left: 8%;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+    max-width: 520px;
+}
+
+.banner-label {
+    color: var(--cyan);
+
+    font-family: var(--font-tech);
+    font-size: 16px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.banner-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    background: var(--green);
+    border-radius: 50%;
+
+    margin-right: 8px;
+
+    box-shadow: 0 0 12px var(--green);
+}
+
+.banner-overlay h1 {
+    color: var(--white);
+
+    font-family: var(--font-heading);
+    font-size: clamp(35px, 4.5vw, 58px);
+    font-weight: 900;
+
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.banner-overlay h1 span {
+    color: var(--cyan);
+
+    text-shadow:
+        0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+.banner-description {
+    color: var(--text-light);
+
+    font-family: var(--font-main);
+    font-size: 14px;
+
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+
+/* BANNER SHOP BUTTON */
+
+.banner-shop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 12px 25px;
+
+    background: linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--purple)
+    );
+
+    color: var(--bg-main);
+
+    font-family: var(--font-tech);
+    font-size: 18px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+}
+
+.banner-shop-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 22px rgba(0, 217, 255, 0.5);
+}
+
+
+/* =========================================
+   4. SERVICE BENEFITS
+========================================= */
+
+.service-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    padding: 25px 7%;
+
+    background: linear-gradient(
+        90deg,
+        #0b0a19,
+        #111027,
+        #0b0a19
+    );
+
+    border-top: 1px solid rgba(0, 217, 255, 0.15);
+    border-bottom: 1px solid var(--border);
+}
+
+.service-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+    padding: 8px 15px;
+
+    border-right: 1px solid var(--border);
+}
+
+.service-item:last-child {
+    border-right: none;
+}
+
+
+/* SERVICE ICON */
+
+.service-icon {
+    color: var(--cyan);
+    font-size: 34px;
+
+    text-shadow:
+        0 0 15px rgba(0, 217, 255, 0.6);
+}
+
+.service-item h3 {
+    color: var(--white);
+
+    font-family: var(--font-tech);
+    font-size: 18px;
+    font-weight: 700;
+
+    margin-bottom: 3px;
+}
+
+.service-item p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   5. GENERAL SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading p {
+    color: var(--cyan);
+
+    font-family: var(--font-tech);
+    font-size: 15px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    color: var(--white);
+
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 800;
+
+    margin: 12px 0;
+}
+
+.section-heading > p:last-child {
+    color: var(--text-muted);
+
+    font-family: var(--font-main);
+    font-size: 14px;
+    letter-spacing: normal;
+}
+
+
+/* =========================================
+   6. OLD GAMING CATEGORIES
+   Kept for compatibility with other pages
+========================================= */
+
+.categories {
+    padding: 80px 8%;
+    background: var(--bg-main);
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    position: relative;
+
+    background: linear-gradient(
+        145deg,
+        #17152e,
+        #100f20
+    );
+
+    padding: 30px 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    text-align: center;
+
+    transition: 0.3s ease;
+    overflow: hidden;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 20px rgba(0, 217, 255, 0.12),
+        0 0 30px rgba(139, 92, 246, 0.08);
+}
+
+.category-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+
+    filter:
+        drop-shadow(0 0 8px rgba(0, 217, 255, 0.3));
+}
+
+.category-card h3 {
+    color: var(--white);
+
+    font-family: var(--font-tech);
+    font-size: 21px;
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   7. PRODUCT BUTTONS
+   General styles for product pages
+========================================= */
+
+.view-btn {
+    display: block;
+    width: 100%;
+
+    text-align: center;
+
+    padding: 11px;
+
+    border: 1px solid var(--cyan);
+    border-radius: 6px;
+
+    color: var(--cyan);
+
+    font-family: var(--font-tech);
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.view-btn:hover {
+    background: var(--cyan);
+    color: var(--bg-main);
+
+    box-shadow:
+        0 0 15px rgba(0, 217, 255, 0.3);
+}
+
+.add-cart-btn {
+    display: block;
+    width: 100%;
+
+    padding: 11px;
+    margin-top: 10px;
+
+    background: linear-gradient(
+        90deg,
+        var(--cyan),
+        #00b8dc
+    );
+
+    color: var(--bg-main);
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: var(--font-tech);
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.add-cart-btn:hover {
+    background: var(--green);
+
+    box-shadow:
+        0 0 18px rgba(57, 245, 138, 0.3);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   8. FEATURED GAMING GEAR
+========================================= */
+
+.featured-gear {
+    padding: 85px 8%;
+    background: #0d0b19;
+}
+
+
+/* SECTION HEADING */
+
+.featured-gear-heading {
+    text-align: center;
+
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.featured-label {
+    color: var(--cyan);
+
+    font-family: var(--font-tech);
+    font-size: 15px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.featured-gear-heading h2 {
+    color: var(--white);
+
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 4vw, 42px);
+
+    margin-bottom: 15px;
+}
+
+.featured-gear-heading h2 span {
+    color: var(--cyan);
+
+    text-shadow:
+        0 0 15px rgba(0, 217, 255, 0.3);
+}
+
+.featured-gear-heading > p:last-child {
+    color: #aaaabd;
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* CATEGORY GRID */
+
+.gear-category-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* CATEGORY CARD */
+
+.gear-category-card {
+    position: relative;
+
+    background: #19162a;
+
+    border: 1px solid #302b45;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    transition: 0.3s ease;
+}
+
+.gear-category-card:hover {
+    transform: translateY(-7px);
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 8px 25px rgba(0, 221, 235, 0.13);
+}
+
+
+/* CATEGORY IMAGE CONTAINER */
+
+.gear-category-image {
+    width: 100%;
+    height: 220px;
+
+    background: #242036;
+
+    overflow: hidden;
+}
+
+
+/* CATEGORY IMAGE */
+
+.gear-category-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    padding: 15px;
+
+    display: block;
+
+    transition: transform 0.4s ease;
+}
+
+.gear-category-card:hover .gear-category-image img {
+    transform: scale(1.08);
+}
+
+
+/* CATEGORY INFORMATION */
+
+.gear-category-info {
+    padding: 18px 20px 22px;
+    text-align: center;
+}
+
+.gear-category-info h3 {
+    color: var(--white);
+
+    font-family: var(--font-tech);
+    font-size: 22px;
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.gear-category-info p {
+    color: #aaaabd;
+    font-size: 14px;
+}
+
+
+/* FEATURED SHOP BUTTON */
+
+.featured-shop {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.featured-shop-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    padding: 13px 35px;
+
+    background: linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--purple)
+    );
+
+    color: var(--bg-main);
+
+    font-family: var(--font-tech);
+    font-size: 18px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+}
+
+.featured-shop-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 22px rgba(0, 217, 255, 0.4);
+}
+
+
+/* =========================================
+   9. FOOTER
+========================================= */
+
+.footer {
+    background: #0d0b1c;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    padding: 40px 20px;
+}
+
+.footer h2 {
+    color: var(--cyan);
+
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: var(--text-muted);
+
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   10. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gear-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-benefits {
+        padding: 20px 3%;
+    }
+
+}
+
+
+/* =========================================
+   11. MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        position: relative;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 15px 5%;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-legend {
+        font-size: 23px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    .cart-btn {
+        order: 3;
+
+        padding: 8px 14px;
+        font-size: 15px;
+    }
+
+    .nav-links {
+        display: none;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+        gap: 0;
+
+        order: 4;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px;
+
+        border-top: 1px solid var(--border);
+
+        font-size: 17px;
+    }
+
+}
+
+
+/* =========================================
+   12. SMALL MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* HERO BANNER */
+
+    .gaming-banner {
+        height: 390px;
+    }
+
+    .gaming-banner-image {
+        object-position: center;
+    }
+
+    .banner-overlay {
+        left: 6%;
+        right: 6%;
+
+        max-width: 90%;
+    }
+
+    .banner-overlay h1 {
+        font-size: 32px;
+    }
+
+    .banner-label {
+        font-size: 12px;
+    }
+
+    .banner-description {
+        font-size: 12px;
+    }
+
+
+    /* SERVICE BENEFITS */
+
+    .service-benefits {
+        grid-template-columns: 1fr;
+        gap: 10px;
+
+        padding: 20px 6%;
+    }
+
+    .service-item {
+        justify-content: flex-start;
+
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+
+        padding: 12px;
+    }
+
+    .service-item:last-child {
+        border-bottom: none;
+    }
+
+
+    /* OLD CATEGORIES */
+
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* PRODUCTS */
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* FEATURED GAMING GEAR */
+
+    .featured-gear {
+        padding: 55px 6%;
+    }
+
+    .gear-category-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gear-category-image {
+        height: 220px;
+    }
+
+    .featured-gear-heading h2 {
+        font-size: 28px;
+    }
+
+    .featured-gear-heading > p:last-child {
+        font-size: 13px;
+    }
+
+
+    /* OLD SECTION SPACING */
+
+    .categories,
+    .featured-products {
+        padding: 55px 6%;
+    }
+
+
+    /* GENERAL HEADINGS */
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+
+    /* OLD PRODUCT IMAGE */
+
+    .product-image {
+        height: 250px;
+    }
+
+
+    /* FOOTER */
+
+    .footer h2 {
+        font-size: 20px;
+    }
+
+}
+
+/* =========================================
+   13. EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .logo-legend {
+        font-size: 19px;
+    }
+
+    .logo-gaming {
+        font-size: 10px;
+        letter-spacing: 5px;
+    }
+
+    .cart-btn {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    .menu-toggle {
+        font-size: 20px;
+        padding: 4px 9px;
+    }
+
+    .banner-overlay h1 {
+        font-size: 27px;
+    }
+
+    .featured-gear-heading h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+/* =========================================
+   WHAT'S NEW SECTION
+========================================= */
+
+.whats-new {
+    width: 100%;
+    padding: 70px 5%;
+    background: var(--bg-main);
+}
+
+/* Section Heading */
+
+.whats-new-heading {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.whats-new-heading .section-label {
+    display: inline-block;
+    color: var(--cyan);
+    font-family: var(--font-tech);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.whats-new-heading h2 {
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.whats-new-heading p {
+    color: var(--text-muted);
+    font-family: var(--font-main);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Four Image Layout */
+
+.whats-new-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.whats-new-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Image Container */
+
+.whats-new-image {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+}
+
+/* Image */
+
+.whats-new-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Image Hover Effect */
+
+.whats-new-card:hover .whats-new-image img {
+    transform: scale(1.07);
+}
+
+/* Text Overlay */
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: 20px 15px;
+
+    background: linear-gradient(
+        to top,
+        rgba(8, 8, 18, 0.95) 0%,
+        rgba(8, 8, 18, 0.55) 45%,
+        rgba(8, 8, 18, 0.02) 100%
+    );
+}
+
+.image-overlay h3 {
+    color: var(--white);
+    font-family: var(--font-tech);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 7px;
+    letter-spacing: 0.5px;
+}
+
+.image-overlay p {
+    color: var(--text-light);
+    font-family: var(--font-main);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* One Shop Now Button */
+
+.whats-new-action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.whats-new-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 38px;
+
+    color: var(--cyan);
+    background: transparent;
+    border: 1px solid var(--cyan);
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-family: var(--font-tech);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    transition: all 0.3s ease;
+}
+
+.whats-new-btn span {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.whats-new-btn:hover {
+    color: var(--bg-main);
+    background: var(--cyan);
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.35);
+}
+
+.whats-new-btn:hover span {
+    transform: translateX(5px);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .whats-new-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .whats-new-image {
+        height: 250px;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    .whats-new {
+        padding: 50px 5%;
+    }
+
+    .whats-new-heading h2 {
+        font-size: 24px;
+    }
+
+    .whats-new-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .whats-new-image {
+        height: 240px;
+    }
+
+    .image-overlay h3 {
+        font-size: 16px;
+    }
+
+    .whats-new-btn {
+        padding: 12px 32px;
+    }
+
+}
+
+/* =========================================
+   CUSTOMER ACCOUNT DROPDOWN
+========================================= */
+
+.account-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Account Button */
+
+.account-btn {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 8px 14px;
+
+    background: rgba(0, 217, 255, 0.06);
+    border: 1px solid rgba(0, 217, 255, 0.45);
+    border-radius: 8px;
+
+    color: var(--cyan);
+    font-family: var(--font-tech);
+    font-size: 18px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.account-btn:hover,
+.account-btn[aria-expanded="true"] {
+    background: rgba(0, 217, 255, 0.12);
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+}
+
+.account-btn:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+/* User Avatar */
+
+.account-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    background: var(--cyan);
+    border-radius: 50%;
+    color: var(--bg-main);
+}
+
+/* Customer Name */
+
+.account-name {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--white);
+}
+
+/* Dropdown Arrow */
+
+.account-arrow {
+    flex-shrink: 0;
+    color: var(--cyan);
+    transition: transform 0.3s ease;
+}
+
+.account-btn[aria-expanded="true"] .account-arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+
+.account-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    min-width: 220px;
+    padding: 8px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+}
+
+.account-menu[hidden] {
+    display: none !important;
+}
+
+/* Dropdown Header */
+
+.account-menu-header {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 12px;
+    margin-bottom: 6px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.account-menu-header small {
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.account-menu-header strong {
+    color: var(--cyan);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* Dropdown Links */
+
+.account-menu a,
+.account-menu .logout-link {
+    display: block;
+    width: 100%;
+
+    padding: 10px 12px;
+
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    color: var(--text-light);
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.account-menu a:hover {
+    background: rgba(0, 217, 255, 0.08);
+    color: var(--cyan);
+}
+
+.account-divider {
+    height: 1px;
+    margin: 6px;
+    background: var(--border);
+}
+
+/* Logout Button */
+
+.account-menu .logout-link {
+    color: #ff647c;
+}
+
+.account-menu .logout-link:hover {
+    background: rgba(255, 100, 124, 0.1);
+}
+
+
+/* =========================================
+   LOGIN SUCCESS NOTIFICATION
+========================================= */
+
+.welcome-toast {
+    position: fixed;
+    top: 100px;
+    right: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    max-width: calc(100vw - 40px);
+    padding: 16px 20px;
+
+    background: #10251d;
+    border: 1px solid var(--green);
+    border-radius: 10px;
+
+    color: var(--green);
+    font-size: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+
+    animation: welcomeSlide 0.4s ease;
+}
+
+.welcome-toast button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+@keyframes welcomeSlide {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================================
+   ACCOUNT MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .account-dropdown {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .account-btn {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .account-arrow {
+        margin-left: auto;
+    }
+
+    .account-menu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        margin-top: 10px;
+    }
+
+    .welcome-toast {
+        top: 90px;
+        right: 15px;
+        left: 15px;
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .welcome-toast {
+        animation: none;
+    }
+
+    .account-btn,
+    .account-arrow {
+        transition: none;
+    }
+}
+

@@ -1,0 +1,321 @@
+
+/* ==============================
+   ABOUT US PAGE
+============================== */
+
+.about-hero {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+        radial-gradient(circle at 50% 50%,
+        rgba(139, 92, 246, 0.20),
+        transparent 60%),
+        #080812;
+    border-bottom: 1px solid rgba(0, 217, 255, 0.15);
+}
+
+.about-hero-content {
+    max-width: 750px;
+}
+
+.about-label,
+.section-label {
+    color: #00d9ff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 4px;
+    font-size: 14px;
+}
+
+.about-hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 6vw, 58px);
+    color: #ffffff;
+    margin: 15px 0;
+}
+
+.about-hero h1 span,
+.about-intro-content h2 span,
+.team-heading h2 span {
+    color: #00d9ff;
+    text-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+}
+
+.about-hero-content > p:last-child {
+    color: #b9b9cc;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+
+/* BRAND INTRODUCTION */
+
+.about-introduction {
+    max-width: 1200px;
+    margin: auto;
+    padding: 85px 6%;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-intro-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffffff;
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.5;
+    margin: 15px 0 25px;
+}
+
+.about-intro-content > p:not(.section-label) {
+    color: #b9b9cc;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-intro-highlight {
+    min-height: 260px;
+    background: linear-gradient(145deg, #19152e, #10101e);
+    border: 1px solid rgba(0, 217, 255, 0.25);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.12);
+}
+
+.highlight-symbol {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 90px;
+    font-weight: 900;
+    font-style: italic;
+    color: #00d9ff;
+    text-shadow: 0 0 25px rgba(0, 217, 255, 0.5);
+}
+
+.about-intro-highlight h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffffff;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.about-intro-highlight p {
+    color: #a78bfa;
+    margin-top: 10px;
+}
+
+
+/* MISSION & VISION */
+
+.about-mission {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 6% 85px;
+}
+
+.mission-card {
+    background: #151429;
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    padding: 35px;
+    border-radius: 15px;
+    transition: 0.3s ease;
+}
+
+.mission-card:hover {
+    transform: translateY(-6px);
+    border-color: #00d9ff;
+}
+
+.mission-icon {
+    color: #00d9ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.mission-card h3 {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.mission-card p {
+    color: #b9b9cc;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+
+/* TEAM SECTION */
+
+.team-section {
+    padding: 80px 6%;
+    background: #100f20;
+    text-align: center;
+}
+
+.team-heading {
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.team-heading h2 {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 15px 0;
+}
+
+.team-heading > p:last-child {
+    color: #b9b9cc;
+    line-height: 1.7;
+}
+
+.team-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.team-card {
+    background: #151429;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-7px);
+    border-color: #00d9ff;
+    box-shadow: 0 10px 30px rgba(0, 217, 255, 0.08);
+}
+
+
+/* CIRCULAR PROFILE IMAGES */
+
+.team-image {
+    width: 150px;
+    height: 150px;
+    min-width: 150px;
+    margin: 0 auto 25px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #201b38;
+    border: 3px solid #8b5cf6;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.3);
+    flex-shrink: 0;
+    transition: 0.3s ease;
+}
+
+.team-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    transition: transform 0.4s ease;
+}
+
+.team-card:hover .team-image {
+    border-color: #00d9ff;
+    box-shadow: 0 0 22px rgba(0, 217, 255, 0.4);
+}
+
+.team-card:hover .team-image img {
+    transform: scale(1.08);
+}
+
+
+/* TEAM INFORMATION */
+
+.team-info {
+    width: 100%;
+    padding: 10px 5px 5px;
+    text-align: center;
+}
+
+.team-info h3 {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.team-role {
+    color: #00d9ff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.team-description {
+    color: #b9b9cc;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .about-introduction {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .about-hero {
+        min-height: 260px;
+    }
+
+    .about-introduction {
+        padding: 55px 6%;
+    }
+
+    .about-mission {
+        grid-template-columns: 1fr;
+        padding-bottom: 55px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+
+    .team-image {
+        width: 130px;
+        height: 130px;
+        min-width: 130px;
+    }
+
+}
+
